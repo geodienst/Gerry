@@ -1,7 +1,7 @@
 // Texts and view models for the four chapters of the redesign (docs/superpowers/specs/2026-10-08-redesign-design.md).
 // Pure, like model.ts and extensions.ts: no DOM and no d3, every number through format.ts, nothing new computed.
 import {
-  share, sliderShare, neededShare, planShare, seats, count, effect, effectWords, percentLabel,
+  share, sliderShare, neededShare, planShare, seats, count, effect, effectWords, percentLabel, longDate,
 } from './format.ts';
 import {
   nationalView, stateSheet, axisLabel, bandText, planCount, AT_LARGE_TEXT, houseOf, SINGLE_SEAT_PARTY, COUNT_WORDS, effectList,
@@ -278,6 +278,19 @@ export function waffleText(view: { rows: CountRow[]; total: number }, key: Count
 
 // --- Chapter 02: state by state (Task 7.4) ------------------------------------------------------
 
+/** The seats each party won on November 3, 2026, unofficial, as Wikipedia lists them; null without the layer. */
+export function houseResult(results: Results, postal: Postal) {
+  const layer = results.house_2026;
+  if (!layer) return null;
+  const won = layer.states[postal];
+  return {
+    title: 'November 3, 2026 (unofficial):',
+    line: won ? `Democrats ${count(won.dem)}, Republicans ${count(won.rep)}` : 'Not complete yet.',
+    source: { label: `${layer.source}, ${longDate(layer.as_of)}`, url: layer.url },
+  };
+}
+export type HouseResult = NonNullable<ReturnType<typeof houseResult>>;
+
 /** The state record: the sheet of Phase 6 (stateSheet, stateExtras) with the headline and the seat strip. */
 export function recordView(results: Results, postal: Postal) {
   const s = results.states[postal];
@@ -288,6 +301,7 @@ export function recordView(results: Results, postal: Postal) {
     ...sheet,
     kicker: 'State record',
     extras: stateExtras(results, postal),
+    result2026: houseResult(results, postal),
     headline: {
       value: effect(d),
       drawing: d,
@@ -320,6 +334,7 @@ export function singleSeatView(results: Results, postal: Postal) {
     headline: '1 seat',
     lines: [AT_LARGE_TEXT, `In all three counts this seat goes to ${SINGLE_SEAT_PARTY[postal] === 'D' ? 'Democrats' : 'Republicans'}, `
       + `who won ${s.name} in 2016 and 2020.`],
+    result2026: houseResult(results, postal),
   };
 }
 export type SingleSeatView = ReturnType<typeof singleSeatView>;

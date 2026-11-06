@@ -40,6 +40,9 @@ details.zeros[open] > summary::before { transform: rotate(45deg); }
 /* Extensions: a rule sets the lines on competitive districts and the redraw in the sheet apart from the caption
    of "Districts, sorted" (Task 6.12). */
 .extras { border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+/* The seats won on November 3, 2026: set apart from the three counts by a rule, its three lines close together */
+.result2026 { border-top: 1px solid var(--rule); padding-top: 0.7rem; gap: 0.15rem; }
+.result2026 p { margin: 0; font-size: 0.87rem; }
 .record { background: var(--sheet); border: 1px solid var(--rule); padding: 1.1rem 1.1rem 1.2rem; display: grid; gap: 0.8rem; min-width: 0; align-content: start; }
 /* the box beside the map is as high as its content, so a short one does not stretch to the map; in full screen it
    keeps the whole height */

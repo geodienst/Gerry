@@ -273,6 +273,17 @@ async function list(t) {
   await t.screenshot('list-1280');
 }
 
+// The seats won on November 3, 2026 in the open record: its three lines against house_2026 in results.json.
+const RESULT_2026 = (postal) => `(async () => {
+  const layer = (await (await fetch('data/results.json')).json()).house_2026;
+  const won = layer.states['${postal}'];
+  const lines = [...document.querySelectorAll('#sheet .result2026 p')].map((p) => p.textContent);
+  const link = document.querySelector('#sheet .result2026 a');
+  return lines.length === 3 && lines[0] === 'November 3, 2026 (unofficial):'
+    && lines[1] === (won ? 'Democrats ' + won.dem + ', Republicans ' + won.rep : 'Not complete yet.')
+    && lines[2] === 'Source: Wikipedia, November 6, 2026' && link?.href === layer.url;
+})()`;
+
 async function sheet(t) {
   await t.load('#TX');
   t.check('#TX opens the sheet for Texas', await t.until(`${HEADING} === 'Texas'`));
@@ -283,6 +294,8 @@ async function sheet(t) {
     t.check(`the Texas sheet has "${part}"`, texas.includes(part));
   }
   t.check('the status reads "In effect" or "Challenged in court"', /In effect|Challenged in court/.test(texas));
+  t.check('the Texas record gives the seats won on November 3, 2026, unofficial, with the Wikipedia revision',
+    await t.js(RESULT_2026('TX')));
   t.check('effects show their direction', /([RD]\+\d+: \d+ seats? toward (Republicans|Democrats)|0: no difference)/.test(texas));
   t.check('the headline gives the drawing effect and says what it compares', await t.js(`(() => {
     const big = document.querySelector('#sheet .headline .big')?.textContent ?? '';
@@ -363,6 +376,13 @@ async function sheet(t) {
   t.check('#WY opens the short record of Wyoming', await t.until(`${HEADING} === 'Wyoming'`)
     && (await t.text('#sheet')).includes(AT_LARGE) && (await t.text('#sheet .headline .big')) === '1 seat'
     && (await t.js("document.getElementById('pick').value")) === 'WY');
+  t.check('the record of Wyoming gives its seat won on November 3, 2026', await t.js(RESULT_2026('WY')));
+  await t.load('#CA');
+  await t.until(`${HEADING} === 'California'`);
+  t.check('the California record says its result is not complete yet', await t.js(RESULT_2026('CA'))
+    && (await t.text('#sheet .result2026')).includes('Not complete yet.'));
+  await t.load('#WY');
+  await t.until(`${HEADING} === 'Wyoming'`);
   await t.js("document.getElementById('view-states').click()");
   await t.js("document.getElementById('sheet').scrollIntoView({ block: 'center' })");
   await t.key('Escape', 27);

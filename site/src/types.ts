@@ -185,10 +185,21 @@ export interface Meta {
   ensemble: { name: string; doi: string; version: number };
 }
 
+/** The House election of November 3, 2026 from one Wikipedia revision: seats per state, null while a state is
+ *  not complete there. A separate layer, apart from the three counts. */
+export interface House2026 {
+  source: string;
+  url: string;
+  revision: number;
+  as_of: string;
+  states: Record<Postal, { dem: number; rep: number } | null>;
+}
+
 export interface Results {
   meta: Meta;
   national: National;
   states: Record<Postal, StateResult>;
+  house_2026?: House2026;
 }
 
 export interface DistrictProps {
