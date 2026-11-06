@@ -136,6 +136,15 @@ Checked 2026-10-20, in `pipeline/config.yaml` under `senate_2026`. The Senate bl
 - Not on the ballot: 34 Democrats (the two independents included) and 31 Republicans.
 - The vice president, JD Vance (R), breaks a 50-50 tie, so Democrats need 51 seats.
 
+## House results of November 3, 2026
+
+Unofficial and incomplete, in each state record as a line of its own, apart from the three counts. From one revision
+of Wikipedia's page [2026 United States House of Representatives elections](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384049182)
+(revision 1384049182, November 6, 2026, 08:21 UTC), its table "Per state". `pipeline/05_house_2026.py` downloads the raw
+wikitext of that revision, checks its sha256 and adds the seats per state to `results.json`. On that revision 41 states
+are complete (299 seats: 176 Democratic, 123 Republican); Alaska, Arizona, California, Florida, Louisiana, North Carolina,
+South Carolina, Tennessee and Washington are not.
+
 ## Open items
 
 - Louisiana: whether the court in Callais v. Landry ruled on SB 121 after the argument of 2026-10-27, and whether new suits were filed.

@@ -5,9 +5,9 @@
 PY ?= python
 export PYTHONUTF8 := 1
 
-.PHONY: all download join metrics export test test-py test-js lint lint-py lint-js typecheck build serve check-site
+.PHONY: all download join metrics export house-2026 test test-py test-js lint lint-py lint-js typecheck build serve check-site
 
-all: download join metrics export
+all: download join metrics export house-2026
 
 download:
 	$(PY) pipeline/01_download.py
@@ -20,6 +20,10 @@ metrics:
 
 export:
 	$(PY) pipeline/04_export.py
+
+# The House election of November 3, 2026 from one Wikipedia revision, added to results.json after export
+house-2026:
+	$(PY) pipeline/05_house_2026.py
 
 test: test-py test-js
 

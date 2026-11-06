@@ -11288,5 +11288,186 @@
     "map_changed": false
    }
   }
+ },
+ "house_2026": {
+  "source": "Wikipedia",
+  "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384049182",
+  "revision": 1384049182,
+  "as_of": "2026-11-06",
+  "states": {
+   "AK": null,
+   "AL": {
+    "dem": 2,
+    "rep": 5
+   },
+   "AR": {
+    "dem": 0,
+    "rep": 4
+   },
+   "AZ": null,
+   "CA": null,
+   "CO": {
+    "dem": 7,
+    "rep": 1
+   },
+   "CT": {
+    "dem": 5,
+    "rep": 0
+   },
+   "DE": {
+    "dem": 1,
+    "rep": 0
+   },
+   "FL": null,
+   "GA": {
+    "dem": 5,
+    "rep": 9
+   },
+   "HI": {
+    "dem": 2,
+    "rep": 0
+   },
+   "IA": {
+    "dem": 3,
+    "rep": 1
+   },
+   "ID": {
+    "dem": 0,
+    "rep": 2
+   },
+   "IL": {
+    "dem": 14,
+    "rep": 3
+   },
+   "IN": {
+    "dem": 3,
+    "rep": 6
+   },
+   "KS": {
+    "dem": 1,
+    "rep": 3
+   },
+   "KY": {
+    "dem": 2,
+    "rep": 4
+   },
+   "LA": null,
+   "MA": {
+    "dem": 9,
+    "rep": 0
+   },
+   "MD": {
+    "dem": 7,
+    "rep": 1
+   },
+   "ME": {
+    "dem": 1,
+    "rep": 1
+   },
+   "MI": {
+    "dem": 9,
+    "rep": 4
+   },
+   "MN": {
+    "dem": 5,
+    "rep": 3
+   },
+   "MO": {
+    "dem": 3,
+    "rep": 5
+   },
+   "MS": {
+    "dem": 1,
+    "rep": 3
+   },
+   "MT": {
+    "dem": 1,
+    "rep": 1
+   },
+   "NC": null,
+   "ND": {
+    "dem": 0,
+    "rep": 1
+   },
+   "NE": {
+    "dem": 1,
+    "rep": 2
+   },
+   "NH": {
+    "dem": 2,
+    "rep": 0
+   },
+   "NJ": {
+    "dem": 11,
+    "rep": 1
+   },
+   "NM": {
+    "dem": 3,
+    "rep": 0
+   },
+   "NV": {
+    "dem": 4,
+    "rep": 0
+   },
+   "NY": {
+    "dem": 20,
+    "rep": 6
+   },
+   "OH": {
+    "dem": 8,
+    "rep": 7
+   },
+   "OK": {
+    "dem": 0,
+    "rep": 5
+   },
+   "OR": {
+    "dem": 5,
+    "rep": 1
+   },
+   "PA": {
+    "dem": 11,
+    "rep": 6
+   },
+   "RI": {
+    "dem": 2,
+    "rep": 0
+   },
+   "SC": null,
+   "SD": {
+    "dem": 0,
+    "rep": 1
+   },
+   "TN": null,
+   "TX": {
+    "dem": 14,
+    "rep": 24
+   },
+   "UT": {
+    "dem": 1,
+    "rep": 3
+   },
+   "VA": {
+    "dem": 8,
+    "rep": 3
+   },
+   "VT": {
+    "dem": 1,
+    "rep": 0
+   },
+   "WA": null,
+   "WI": {
+    "dem": 4,
+    "rep": 4
+   },
+   "WV": {
+    "dem": 0,
+    "rep": 2
+   },
+   "WY": {
+    "dem": 0,
+    "rep": 1
+   }
+  }
  }
 }
