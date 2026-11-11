@@ -138,12 +138,25 @@ Checked 2026-10-20, in `pipeline/config.yaml` under `senate_2026`. The Senate bl
 
 ## House results of November 3, 2026
 
-Unofficial and incomplete, in each state record as a line of its own, apart from the three counts. From one revision
-of Wikipedia's page [2026 United States House of Representatives elections](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384049182)
-(revision 1384049182, November 6, 2026, 08:21 UTC), its table "Per state". `pipeline/05_house_2026.py` downloads the raw
-wikitext of that revision, checks its sha256 and adds the seats per state to `results.json`. On that revision 41 states
-are complete (299 seats: 176 Democratic, 123 Republican); Alaska, Arizona, California, Florida, Louisiana, North Carolina,
-South Carolina, Tennessee and Washington are not.
+Unofficial, in each state record as a line of its own, apart from the three counts. From one revision of Wikipedia's
+page [2026 United States House of Representatives elections](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384996922)
+(revision 1384996922, November 11, 2026, 08:18 UTC), its table "Per state". `pipeline/05_house_2026.py` downloads the raw
+wikitext of that revision, checks its sha256 and adds the seats per state to `results.json`. On that revision 45 states
+are complete (397 seats: 242 Democratic, 155 Republican).
+
+The five states still open there have a provisional count, kept by hand on November 11, 2026 in `PROVISIONAL` in
+`pipeline/gerry/house2026.py`: per district the winner, or the candidate ahead where no winner is named. The site marks
+these lines "(provisional)" and names their source.
+
+| State | Seats | Provisional | Source |
+|---|---|---|---|
+| AK | 1 | R 1. Begich (R) ahead with 48.9% of first choices; the ranked-choice count is still to come | [Wikipedia, revision 1384977105](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_election_in_Alaska&oldid=1384977105) |
+| LA | 6 | D 1, R 3, 2 seats in a runoff (districts 5 and 6) | [NBC News](https://www.nbcnews.com/politics/2026-elections/louisiana-house-results) |
+| MN | 8 | D 5, R 3. A winner in every district; district 1 by 322 votes | [Wikipedia, revision 1384953281](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_Minnesota&oldid=1384953281) |
+| NC | 14 | D 11, R 3. Winners in ten districts; ahead in 3 and 5 (D, about 300 votes) and in 7 and 10 (R, about 2,400) | [Wikipedia, revision 1385002366](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_North_Carolina&oldid=1385002366) |
+| TN | 9 | D 1, R 8. District 4: Broderick (D) 48.9%, DesJarlais (R) 48.7% | [NBC News](https://www.nbcnews.com/politics/2026-elections/tennessee-house-results) |
+
+With these, all 435 seats: 260 Democratic, 173 Republican, 2 in a runoff.
 
 ## Open items
 

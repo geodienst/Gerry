@@ -11291,11 +11291,18 @@
  },
  "house_2026": {
   "source": "Wikipedia",
-  "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384049182",
-  "revision": 1384049182,
-  "as_of": "2026-11-06",
+  "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384996922",
+  "revision": 1384996922,
+  "as_of": "2026-11-11",
   "states": {
-   "AK": null,
+   "AK": {
+    "dem": 0,
+    "rep": 1,
+    "runoff": 0,
+    "provisional": true,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_election_in_Alaska&oldid=1384977105"
+   },
    "AL": {
     "dem": 2,
     "rep": 5
@@ -11304,8 +11311,14 @@
     "dem": 0,
     "rep": 4
    },
-   "AZ": null,
-   "CA": null,
+   "AZ": {
+    "dem": 5,
+    "rep": 4
+   },
+   "CA": {
+    "dem": 48,
+    "rep": 4
+   },
    "CO": {
     "dem": 7,
     "rep": 1
@@ -11318,7 +11331,10 @@
     "dem": 1,
     "rep": 0
    },
-   "FL": null,
+   "FL": {
+    "dem": 8,
+    "rep": 20
+   },
    "GA": {
     "dem": 5,
     "rep": 9
@@ -11351,7 +11367,14 @@
     "dem": 2,
     "rep": 4
    },
-   "LA": null,
+   "LA": {
+    "dem": 1,
+    "rep": 3,
+    "runoff": 2,
+    "provisional": true,
+    "source": "NBC News",
+    "url": "https://www.nbcnews.com/politics/2026-elections/louisiana-house-results"
+   },
    "MA": {
     "dem": 9,
     "rep": 0
@@ -11370,7 +11393,11 @@
    },
    "MN": {
     "dem": 5,
-    "rep": 3
+    "rep": 3,
+    "runoff": 0,
+    "provisional": true,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_Minnesota&oldid=1384953281"
    },
    "MO": {
     "dem": 3,
@@ -11384,7 +11411,14 @@
     "dem": 1,
     "rep": 1
    },
-   "NC": null,
+   "NC": {
+    "dem": 11,
+    "rep": 3,
+    "runoff": 0,
+    "provisional": true,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_North_Carolina&oldid=1385002366"
+   },
    "ND": {
     "dem": 0,
     "rep": 1
@@ -11433,12 +11467,22 @@
     "dem": 2,
     "rep": 0
    },
-   "SC": null,
+   "SC": {
+    "dem": 2,
+    "rep": 5
+   },
    "SD": {
     "dem": 0,
     "rep": 1
    },
-   "TN": null,
+   "TN": {
+    "dem": 1,
+    "rep": 8,
+    "runoff": 0,
+    "provisional": true,
+    "source": "NBC News",
+    "url": "https://www.nbcnews.com/politics/2026-elections/tennessee-house-results"
+   },
    "TX": {
     "dem": 14,
     "rep": 24
@@ -11455,7 +11499,10 @@
     "dem": 1,
     "rep": 0
    },
-   "WA": null,
+   "WA": {
+    "dem": 8,
+    "rep": 2
+   },
    "WI": {
     "dem": 4,
     "rep": 4

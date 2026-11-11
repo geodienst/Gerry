@@ -45,9 +45,13 @@ def main() -> None:
     results["house_2026"] = layer
     RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=1, allow_nan=False) + "\n",
                        encoding="utf-8", newline="\n")
-    done = [v for v in layer["states"].values() if v is not None]
-    print(f"Wrote house_2026 to site/public/data/results.json: {len(done)} of {len(layer['states'])} states complete, "
-          f"D {sum(v['dem'] for v in done)}, R {sum(v['rep'] for v in done)}")
+    counted = [v for v in layer["states"].values() if v is not None]
+    provisional = [v for v in counted if v.get("provisional")]
+    dem, rep = sum(v["dem"] for v in counted), sum(v["rep"] for v in counted)
+    runoff = sum(v.get("runoff", 0) for v in counted)
+    print(f"Wrote house_2026 to site/public/data/results.json: {len(counted) - len(provisional)} of "
+          f"{len(layer['states'])} states complete, {len(provisional)} provisional; "
+          f"D {dem}, R {rep}, in a runoff {runoff}")
 
 
 if __name__ == "__main__":
