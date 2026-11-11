@@ -1,7 +1,7 @@
 // Tests for site/src/lib/hash.ts. Run with: pnpm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stateFromHash, linkFor, outcomesLink, outcomesFromSearch, SITE_URL } from '../src/lib/hash.ts';
+import { stateFromHash, linkFor, outcomesLink, outcomesFromSearch, SITE_URL, LEGACY_URL } from '../src/lib/hash.ts';
 
 const STATES = { TX: {}, CA: {}, MO: {} };
 
@@ -47,6 +47,9 @@ test('the share links start with the site address, somevotes.org for now (to che
   assert.equal(SITE_URL, 'https://somevotes.org/');
   assert.equal(`${SITE_URL}${linkFor('TX', '')}`, 'https://somevotes.org/#TX');
   assert.equal(`${SITE_URL}${outcomesLink('neutral', 0.492)}`, 'https://somevotes.org/?count=neutral&vote=49.2#outcomes');
+  // the page of the 2016 and 2020 votes shares its own address
+  assert.equal(LEGACY_URL, 'https://somevotes.org/2016-2020/');
+  assert.equal(`${LEGACY_URL}${linkFor('TX', '')}`, 'https://somevotes.org/2016-2020/#TX');
 });
 
 test('outcomesFromSearch reads a link made by outcomesLink back to the row and the stop of the slider', () => {

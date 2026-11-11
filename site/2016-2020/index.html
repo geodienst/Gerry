@@ -6,19 +6,20 @@
   <title>Some votes are more equal than others</title>
   <meta name="description" content="What if we used the same votes to divide the 435 House seats in three different ways: using each party&#39;s share of the vote, neutral maps drawn by a computer, or the maps the states drew for 2026? Would the outcome change?">
   <meta name="author" content="Govert Schoof">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="data-root" content="../">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <!-- the preview when the address is shared; a preview needs the full address of its image -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Some votes are more equal than others">
   <meta property="og:description" content="What if we used the same votes to divide the 435 House seats in three different ways: using each party&#39;s share of the vote, neutral maps drawn by a computer, or the maps the states drew for 2026? Would the outcome change?">
-  <meta property="og:url" content="https://somevotes.org/">
+  <meta property="og:url" content="https://somevotes.org/2016-2020/">
   <meta property="og:image" content="https://somevotes.org/img/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="module" src="./src/main.ts"></script>
+  <script type="module" src="../src/main.ts"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -31,7 +32,7 @@
   </svg>
   <header class="mast">
     <div class="wrap">
-      <img class="mast-art" src="img/justice.webp" alt="">
+      <img class="mast-art" src="../img/justice.webp" alt="">
       <h1>Some votes are more equal than others</h1>
       <p class="sub">What if we used the same votes to divide the 435 House seats in three different ways: using each party&#39;s share of the vote, neutral maps drawn by a computer, or the maps the states drew for 2026? Would the outcome change?</p>
       <p class="byline"><span>By <a class="author" href="#about">Govert Schoof</a>, <time datetime="2026-10-08">October 8, 2026</time></span><a href="#method">Methodology</a><a href="#videos">Videos</a></p>
@@ -228,8 +229,8 @@
               <h3 id="video-teaser-title">Teaser</h3>
               <p class="note"><time datetime="PT57S">0:57</time></p>
             </div>
-            <video controls preload="none" playsinline width="540" height="960" poster="video/1-somevotes-teaser-poster.webp" aria-labelledby="video-teaser-title">
-              <source src="video/1-somevotes-teaser-720.mp4" type="video/mp4">
+            <video controls preload="none" playsinline width="540" height="960" poster="../video/1-somevotes-teaser-poster.webp" aria-labelledby="video-teaser-title">
+              <source src="../video/1-somevotes-teaser-720.mp4" type="video/mp4">
             </video>
             <div class="gbar">
               <a class="sharebtn" href="https://github.com/geodienst/Gerry/releases/download/videos-2026-10-27/1-somevotes-teaser-9x16-v6.3.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-download"/></svg>Download MP4</a>
@@ -250,8 +251,8 @@
               <h3 id="video-house-title">How House elections work</h3>
               <p class="note"><time datetime="PT1M40S">1:40</time></p>
             </div>
-            <video controls preload="none" playsinline width="540" height="960" poster="video/2-somevotes-house-elections-explainer-poster.webp" aria-labelledby="video-house-title">
-              <source src="video/2-somevotes-house-elections-explainer-720.mp4" type="video/mp4">
+            <video controls preload="none" playsinline width="540" height="960" poster="../video/2-somevotes-house-elections-explainer-poster.webp" aria-labelledby="video-house-title">
+              <source src="../video/2-somevotes-house-elections-explainer-720.mp4" type="video/mp4">
             </video>
             <div class="gbar">
               <a class="sharebtn" href="https://github.com/geodienst/Gerry/releases/download/videos-2026-10-27/2-somevotes-house-elections-explainer-9x16-v2.9.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-download"/></svg>Download MP4</a>
@@ -277,8 +278,8 @@
               <h3 id="video-rig-title">How to rig a map</h3>
               <p class="note"><time datetime="PT1M7S">1:07</time></p>
             </div>
-            <video controls preload="none" playsinline width="540" height="960" poster="video/3-somevotes-how-to-rig-a-map-poster.webp" aria-labelledby="video-rig-title">
-              <source src="video/3-somevotes-how-to-rig-a-map-720.mp4" type="video/mp4">
+            <video controls preload="none" playsinline width="540" height="960" poster="../video/3-somevotes-how-to-rig-a-map-poster.webp" aria-labelledby="video-rig-title">
+              <source src="../video/3-somevotes-how-to-rig-a-map-720.mp4" type="video/mp4">
             </video>
             <div class="gbar">
               <a class="sharebtn" href="https://github.com/geodienst/Gerry/releases/download/videos-2026-10-27/3-somevotes-how-to-rig-a-map-9x16-v2.2.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-download"/></svg>Download MP4</a>
@@ -331,11 +332,11 @@
           <summary>More</summary>
           <div class="gcards">
             <figure class="gfig" id="graphic-map">
-              <img src="img/somevotes-map-all-states.webp" alt="Map of the Democratic vote share in each district with the 2016 and 2020 votes, on the maps used on November 3, 2026. Beside it: net 10 seats toward Republicans compared with neutral maps, and the districts by Democratic share." width="1348" height="747" loading="lazy">
+              <img src="../img/somevotes-map-all-states.webp" alt="Map of the Democratic vote share in each district with the 2016 and 2020 votes, on the maps used on November 3, 2026. Beside it: net 10 seats toward Republicans compared with neutral maps, and the districts by Democratic share." width="1348" height="747" loading="lazy">
               <figcaption>
                 <p class="gcaption">Votes: the 2016 and 2020 presidential results. Maps used on November 3, 2026. Graphic: Govert Schoof, Geodienst, University of Groningen, somevotes.org (CC BY 4.0).</p>
                 <div class="gbar">
-                  <a class="sharebtn" href="img/somevotes-map-all-states.png" download="somevotes-map-all-states.png"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-download"/></svg>Download PNG</a>
+                  <a class="sharebtn" href="../img/somevotes-map-all-states.png" download="somevotes-map-all-states.png"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-download"/></svg>Download PNG</a>
                   <button type="button" class="sharebtn" data-action="copy">Copy caption</button>
                 </div>
               </figcaption>
@@ -412,8 +413,8 @@
         <h2 id="explainer-title">How House elections work</h2>
         <button type="button" class="icon" id="explainer-close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-close"/></svg><span class="visually-hidden">Close</span></button>
       </div>
-      <video controls preload="none" playsinline width="540" height="960" poster="video/2-somevotes-house-elections-explainer-poster.webp" aria-labelledby="explainer-title">
-        <source src="video/2-somevotes-house-elections-explainer-720.mp4" type="video/mp4">
+      <video controls preload="none" playsinline width="540" height="960" poster="../video/2-somevotes-house-elections-explainer-poster.webp" aria-labelledby="explainer-title">
+        <source src="../video/2-somevotes-house-elections-explainer-720.mp4" type="video/mp4">
       </video>
     </div>
   </dialog>
@@ -422,10 +423,10 @@
     <div class="wrap">
       <div>
         <p>Data generated <span data-fill="generated"></span>. Legal status as of <span data-fill="status-date"></span>. ALARM dataset version <span data-fill="alarm-version"></span>.</p>
-        <p>Map drawn with D3 and topojson-client, both under the ISC license: <a href="licenses/d3.txt">D3 license</a>, <a href="licenses/topojson-client.txt">topojson-client license</a>.</p>
+        <p>Map drawn with D3 and topojson-client, both under the ISC license: <a href="../licenses/d3.txt">D3 license</a>, <a href="../licenses/topojson-client.txt">topojson-client license</a>.</p>
       </div>
-      <a class="rug" href="https://www.rug.nl/"><img src="img/rug-logo.svg" alt="University of Groningen" width="203" height="48"></a>
-      <a class="credit" href="https://rug.nl/geo"><img src="img/geodienst.svg" alt="" width="20" height="20"><span>Geodienst, University of Groningen</span></a>
+      <a class="rug" href="https://www.rug.nl/"><img src="../img/rug-logo.svg" alt="University of Groningen" width="203" height="48"></a>
+      <a class="credit" href="https://rug.nl/geo"><img src="../img/geodienst.svg" alt="" width="20" height="20"><span>Geodienst, University of Groningen</span></a>
     </div>
   </footer>
 </body>

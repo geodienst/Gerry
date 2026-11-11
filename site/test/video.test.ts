@@ -10,7 +10,8 @@ import { join } from 'node:path';
 
 const SITE = fileURLToPath(new URL('../', import.meta.url));
 const VIDEO = join(SITE, 'public', 'video');
-const html = readFileSync(join(SITE, 'index.html'), 'utf8');
+// the page of the 2016 and 2020 votes, its paths read from the site's folder
+const html = readFileSync(join(SITE, '2016-2020', 'index.html'), 'utf8').replaceAll('"../video/', '"video/');
 const RELEASE = 'https://github.com/geodienst/Gerry/releases/download/videos-2026-10-27/';
 
 const files = readdirSync(VIDEO).sort();
