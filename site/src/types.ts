@@ -196,6 +196,31 @@ export interface House2026State {
   url?: string;
 }
 
+/** A range of swings or shares from pipeline/06_results_2026.py; an end is null where the range is open. */
+export interface House2026Range {
+  lo: number | null;
+  hi: number | null;
+  mid: number | null;
+}
+
+/** The nation on November 3, 2026 (pipeline/06_results_2026.py): the districts Democrats won in the states with more
+ *  than one seat, the seats in a runoff, and at the matching swing the neutral maps and the vote-proportional seats.
+ *  Without a note every state has a count; the single-seat states are counted apart. */
+export interface House2026National {
+  seats: number;
+  won: number | null;
+  runoff: number;
+  note: string | null;
+  missing: string[];
+  swing?: House2026Range;
+  share?: House2026Range;
+  neutral?: Band | null;
+  drawing?: number | null;
+  proportional?: number;
+  more?: number;
+  single_seat: { won: number; missing: string[] };
+}
+
 /** The House election of November 3, 2026 from one Wikipedia revision: seats per state, null while a state is
  *  not complete there and has no provisional count. A separate layer, apart from the three counts. */
 export interface House2026 {
@@ -204,6 +229,7 @@ export interface House2026 {
   revision: number;
   as_of: string;
   states: Record<Postal, House2026State | null>;
+  compare?: { national: House2026National };
 }
 
 export interface Results {

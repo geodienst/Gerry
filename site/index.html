@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Some votes are more equal than others</title>
+  <meta name="author" content="Govert Schoof">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- the preview when the address is shared; a preview needs the full address of its image -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Some votes are more equal than others">
+  <meta property="og:url" content="https://somevotes.org/">
+  <meta property="og:image" content="https://somevotes.org/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" src="./src/home.ts"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <img class="mast-art" src="img/justice.webp" alt="">
+      <h1>Some votes are more equal than others</h1>
+      <p class="byline"><span>By Govert Schoof</span></p>
+      <p class="legacy"><a class="sharebtn" href="2016-2020/">Legacy website</a></p>
+    </div>
+  </header>
+  <p class="load-error wrap" id="load-error" role="alert" hidden></p>
+
+  <main>
+    <section class="chapter" id="outcomes" aria-labelledby="h01">
+      <div class="wrap">
+        <div class="chead">
+          <h2 id="h01">The same votes. Three different outcomes.</h2>
+        </div>
+        <div class="ohead">
+          <p class="lead" id="home-asof"></p>
+        </div>
+        <div class="outcomes">
+          <div class="countcol">
+            <div class="scen" role="radiogroup" aria-label="Way of counting" id="scen"></div>
+          </div>
+          <div class="waffle">
+            <div class="whead">
+              <div class="readout" id="readout" aria-live="polite"></div>
+            </div>
+            <svg id="waffle" class="chart" role="img" aria-labelledby="waffle-label"><title id="waffle-label"></title></svg>
+            <div class="wkey">
+              <span id="key-fill"></span>
+              <span id="key-runoff" hidden><i class="sw" id="key-runoff-swatch" aria-hidden="true"></i><span id="key-runoff-text"></span></span>
+              <span id="key-band" hidden><i class="ol" aria-hidden="true"></i><span id="key-band-text"></span></span>
+            </div>
+            <p class="note" id="outcomes-beats"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Data generated <span data-fill="generated"></span>. Legal status as of <span data-fill="status-date"></span>. ALARM dataset version <span data-fill="alarm-version"></span>.</p>
+        <p>Map drawn with D3 and topojson-client, both under the ISC license: <a href="licenses/d3.txt">D3 license</a>, <a href="licenses/topojson-client.txt">topojson-client license</a>.</p>
+      </div>
+      <a class="rug" href="https://www.rug.nl/"><img src="img/rug-logo.svg" alt="University of Groningen" width="203" height="48"></a>
+      <a class="credit" href="https://rug.nl/geo"><img src="img/geodienst.svg" alt="" width="20" height="20"><span>Geodienst, University of Groningen</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { results, withExtensions } from './testdata.ts';
 import {
   LABELS, SHORT_LABELS, EFFECT_LABELS, outcomesView, waffleText, changedKey, recordView, singleSeatView,
-  decideView, keyFindings, houseResult,
+  decideView, keyFindings, houseResult, homeView, homeReadout,
 } from '../src/lib/chapters.ts';
 import { stateSheet, AT_LARGE_TEXT } from '../src/lib/model.ts';
 import { senateView, redrawView, controlTables } from '../src/lib/extensions.ts';
@@ -282,6 +282,38 @@ test('houseResult: the seats won on November 3, 2026, a provisional count, a sta
     line: 'Democrats 11, Republicans 3 (provisional)', source: { label: 'Wikipedia, November 11, 2026', url: 'https://en.wikipedia.org/nc' } });
   assert.deepEqual(houseResult(r, 'LA'), { title: 'November 3, 2026 (unofficial):',
     line: 'Democrats 1, Republicans 3, 2 seats in a runoff (provisional)', source: { label: 'NBC News, November 11, 2026', url: nbc } });
+});
+
+// --- the front page: the House elected on November 3, 2026 ---
+
+test('homeView: the three counts for the House elected on November 3, 2026, with the seats in a runoff apart', () => {
+  const r = withExtensions();
+  assert.equal(homeView(r), null);
+  r.house_2026 = { source: 'Wikipedia', url: 'https://en.wikipedia.org/x', revision: 1, as_of: '2026-11-11',
+    states: {} as NonNullable<typeof r.house_2026>['states'],
+    compare: { national: { seats: 429, won: 258, runoff: 2, note: null, missing: [],
+      share: { lo: 0.5679, hi: 0.5694, mid: 0.5686 }, neutral: { median: 271, p5: 265, p95: 277 }, drawing: -13,
+      proportional: 246, more: 0.9998, single_seat: { won: 2, missing: [] } } } };
+  const view = homeView(r)!;
+  assert.equal(view.asOf, 'November 3, 2026 (unofficial), as of November 11, 2026.');
+  // in the House of 435: the districts plus the 2 single seats Democrats won
+  assert.deepEqual(view.rows.map((row) => [row.label, row.value, row.desc]), [
+    ['Vote-proportional', '248', "Seats in proportion to each state's two-party vote."],
+    ['Neutral-map median', '273', '90% of neutral maps: 267 to 279.'],
+    ['Enacted maps', '260', 'The maps used on November 3, 2026.'],
+  ]);
+  assert.deepEqual(view.steps.map((s) => [s.label, s.value]), [['Geographic effect', 'D+25'], ['Drawing effect', 'R+13']]);
+  assert.equal(view.majorityLabel, '218 for a majority');
+  assert.equal(view.runoffKey, '2 seats in a runoff');
+  assert.equal(view.beats, 'More than 99% of the simulated neutral maps give Democrats more seats than the 2026 maps do.');
+  // the seats in a runoff go to neither party under Enacted maps
+  assert.deepEqual(homeReadout(view, 'enacted'), { d: 260, r: 173, open: 2,
+    label: 'Enacted maps: 260 Democratic and 173 Republican seats of 435, 2 seats in a runoff: a Democratic majority.' });
+  assert.deepEqual(homeReadout(view, 'neutral'), { d: 273, r: 162, open: 0,
+    label: 'Neutral-map median: 273 Democratic and 162 Republican seats of 435: a Democratic majority.' });
+  // a state without a count holds the page back
+  r.house_2026.compare!.national = { ...r.house_2026.compare!.national, won: null, note: 'pending', missing: ['LA'] };
+  assert.equal(homeView(r), null);
 });
 
 // --- chapter 03 (Task 7.5) ---
