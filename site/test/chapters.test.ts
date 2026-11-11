@@ -260,18 +260,28 @@ test('singleSeatView: the short record of a state with one seat', () => {
   });
 });
 
-test('houseResult: the seats won on November 3, 2026, a state not complete yet, and no line without the layer', () => {
+test('houseResult: the seats won on November 3, 2026, a provisional count, a state not complete yet, and no line without the layer', () => {
   const r = withExtensions();
   assert.equal(houseResult(r, 'TX'), null);
   assert.equal(recordView(r, 'TX').result2026, null);
-  const url = 'https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384049182';
-  r.house_2026 = { source: 'Wikipedia', url, revision: 1384049182, as_of: '2026-11-06',
-    states: { TX: { dem: 14, rep: 24 }, CA: null, WY: { dem: 0, rep: 1 } } as NonNullable<typeof r.house_2026>['states'] };
-  const source = { label: 'Wikipedia, November 6, 2026', url };
+  const url = 'https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384996922';
+  const nbc = 'https://www.nbcnews.com/politics/2026-elections/louisiana-house-results';
+  r.house_2026 = { source: 'Wikipedia', url, revision: 1384996922, as_of: '2026-11-11',
+    states: {
+      TX: { dem: 14, rep: 24 }, CA: null, WY: { dem: 0, rep: 1 },
+      NC: { dem: 11, rep: 3, runoff: 0, provisional: true, source: 'Wikipedia', url: 'https://en.wikipedia.org/nc' },
+      LA: { dem: 1, rep: 3, runoff: 2, provisional: true, source: 'NBC News', url: nbc },
+    } as NonNullable<typeof r.house_2026>['states'] };
+  const source = { label: 'Wikipedia, November 11, 2026', url };
   assert.deepEqual(houseResult(r, 'TX'), { title: 'November 3, 2026 (unofficial):', line: 'Democrats 14, Republicans 24', source });
   assert.deepEqual(recordView(r, 'TX').result2026, houseResult(r, 'TX'));
-  assert.equal(houseResult(r, 'CA')?.line, 'Not complete yet.');
+  assert.deepEqual(houseResult(r, 'CA'), { title: 'November 3, 2026 (unofficial):', line: 'Not complete yet.', source });
   assert.equal(singleSeatView(r, 'WY').result2026?.line, 'Democrats 0, Republicans 1');
+  // a provisional count names its own source, and the seats that go to a runoff
+  assert.deepEqual(houseResult(r, 'NC'), { title: 'November 3, 2026 (unofficial):',
+    line: 'Democrats 11, Republicans 3 (provisional)', source: { label: 'Wikipedia, November 11, 2026', url: 'https://en.wikipedia.org/nc' } });
+  assert.deepEqual(houseResult(r, 'LA'), { title: 'November 3, 2026 (unofficial):',
+    line: 'Democrats 1, Republicans 3, 2 seats in a runoff (provisional)', source: { label: 'NBC News, November 11, 2026', url: nbc } });
 });
 
 // --- chapter 03 (Task 7.5) ---

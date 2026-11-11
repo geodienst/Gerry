@@ -279,9 +279,12 @@ const RESULT_2026 = (postal) => `(async () => {
   const won = layer.states['${postal}'];
   const lines = [...document.querySelectorAll('#sheet .result2026 p')].map((p) => p.textContent);
   const link = document.querySelector('#sheet .result2026 a');
-  return lines.length === 3 && lines[0] === 'November 3, 2026 (unofficial):'
-    && lines[1] === (won ? 'Democrats ' + won.dem + ', Republicans ' + won.rep : 'Not complete yet.')
-    && lines[2] === 'Source: Wikipedia, November 6, 2026' && link?.href === layer.url;
+  const runoff = won?.runoff ? ', ' + won.runoff + (won.runoff === 1 ? ' seat' : ' seats') + ' in a runoff' : '';
+  const line = !won ? 'Not complete yet.'
+    : 'Democrats ' + won.dem + ', Republicans ' + won.rep + (won.provisional ? runoff + ' (provisional)' : '');
+  return lines.length === 3 && lines[0] === 'November 3, 2026 (unofficial):' && lines[1] === line
+    && lines[2] === 'Source: ' + (won?.provisional ? won.source : layer.source) + ', November 11, 2026'
+    && link?.href === (won?.provisional ? won.url : layer.url);
 })()`;
 
 async function sheet(t) {
@@ -377,10 +380,10 @@ async function sheet(t) {
     && (await t.text('#sheet')).includes(AT_LARGE) && (await t.text('#sheet .headline .big')) === '1 seat'
     && (await t.js("document.getElementById('pick').value")) === 'WY');
   t.check('the record of Wyoming gives its seat won on November 3, 2026', await t.js(RESULT_2026('WY')));
-  await t.load('#CA');
-  await t.until(`${HEADING} === 'California'`);
-  t.check('the California record says its result is not complete yet', await t.js(RESULT_2026('CA'))
-    && (await t.text('#sheet .result2026')).includes('Not complete yet.'));
+  await t.load('#LA');
+  await t.until(`${HEADING} === 'Louisiana'`);
+  t.check('the Louisiana record gives its provisional count, its runoffs and its own source', await t.js(RESULT_2026('LA'))
+    && (await t.text('#sheet .result2026')).includes('in a runoff (provisional)'));
   await t.load('#WY');
   await t.until(`${HEADING} === 'Wyoming'`);
   await t.js("document.getElementById('view-states').click()");

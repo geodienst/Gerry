@@ -185,14 +185,25 @@ export interface Meta {
   ensemble: { name: string; doi: string; version: number };
 }
 
+/** The seats of one state on November 3, 2026: complete in the Wikipedia revision, or provisional with its own
+ *  source and the seats that go to a runoff. */
+export interface House2026State {
+  dem: number;
+  rep: number;
+  runoff?: number;
+  provisional?: boolean;
+  source?: string;
+  url?: string;
+}
+
 /** The House election of November 3, 2026 from one Wikipedia revision: seats per state, null while a state is
- *  not complete there. A separate layer, apart from the three counts. */
+ *  not complete there and has no provisional count. A separate layer, apart from the three counts. */
 export interface House2026 {
   source: string;
   url: string;
   revision: number;
   as_of: string;
-  states: Record<Postal, { dem: number; rep: number } | null>;
+  states: Record<Postal, House2026State | null>;
 }
 
 export interface Results {

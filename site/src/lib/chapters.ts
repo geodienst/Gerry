@@ -278,15 +278,27 @@ export function waffleText(view: { rows: CountRow[]; total: number }, key: Count
 
 // --- Chapter 02: state by state (Task 7.4) ------------------------------------------------------
 
-/** The seats each party won on November 3, 2026, unofficial, as Wikipedia lists them; null without the layer. */
+/**
+ * The seats each party won on November 3, 2026, unofficial, as Wikipedia lists them; for a state still counting the
+ * provisional count with its own source and the seats in a runoff; null without the layer.
+ */
 export function houseResult(results: Results, postal: Postal) {
   const layer = results.house_2026;
   if (!layer) return null;
   const won = layer.states[postal];
+  const date = longDate(layer.as_of);
+  if (!won) {
+    return { title: 'November 3, 2026 (unofficial):', line: 'Not complete yet.', source: { label: `${layer.source}, ${date}`, url: layer.url } };
+  }
+  const seatsWon = `Democrats ${count(won.dem)}, Republicans ${count(won.rep)}`;
+  if (!won.provisional) {
+    return { title: 'November 3, 2026 (unofficial):', line: seatsWon, source: { label: `${layer.source}, ${date}`, url: layer.url } };
+  }
+  const runoff = won.runoff ? `, ${count(won.runoff)} ${won.runoff === 1 ? 'seat' : 'seats'} in a runoff` : '';
   return {
     title: 'November 3, 2026 (unofficial):',
-    line: won ? `Democrats ${count(won.dem)}, Republicans ${count(won.rep)}` : 'Not complete yet.',
-    source: { label: `${layer.source}, ${longDate(layer.as_of)}`, url: layer.url },
+    line: `${seatsWon}${runoff} (provisional)`,
+    source: { label: `${won.source ?? layer.source}, ${date}`, url: won.url ?? layer.url },
   };
 }
 export type HouseResult = NonNullable<ReturnType<typeof houseResult>>;
