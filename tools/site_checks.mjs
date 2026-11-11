@@ -1595,6 +1595,13 @@ async function home(t) {
   await t.js("[...document.querySelectorAll('a')].find((a) => a.textContent === 'Legacy website').click()");
   t.check('the button opens the page of the 2016 and 2020 votes with its map', await t.until(
     "location.pathname.endsWith('/2016-2020/') && document.querySelectorAll('#map path.district').length > 0", 10000));
+  // links shared before the front page came open the same place on the page of the 2016 and 2020 votes
+  await t.open(`${t.base}?count=neutral&vote=49.2#outcomes`, { width: 1280, height: 800 });
+  t.check('an old link to chapter 01 as the reader set it opens it on the page of the 2016 and 2020 votes', await t.until(
+    "location.pathname.endsWith('/2016-2020/') && location.search === '?count=neutral&vote=49.2' && location.hash === '#outcomes'", 10000));
+  await t.open(`${t.base}#TX`, { width: 1280, height: 800 });
+  t.check('an old link to a state opens its record on the page of the 2016 and 2020 votes', await t.until(
+    "location.pathname.endsWith('/2016-2020/') && location.hash === '#TX' && document.getElementById('sheet-title')?.textContent === 'Texas'", 10000));
   await t.home({ width: 375, height: 812 });
   t.check('on a phone the front page fits the screen: no sideways scroll, the House under the rows',
     await t.js(`(() => { const rows = document.getElementById('scen').getBoundingClientRect(); const house = document.getElementById('waffle').getBoundingClientRect();

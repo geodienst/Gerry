@@ -146,6 +146,8 @@ async function main() {
   const t = {
     /** A DevTools command for the page, such as Input.dispatchTouchEvent. */
     tab,
+    /** The address of the front page. */
+    base,
     sleep,
     js,
     check(name, ok, detail = '') {

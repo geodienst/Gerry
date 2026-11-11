@@ -11,6 +11,12 @@ import { renderHome } from './ui/home.ts';
 
 const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
 
+// Links shared before the front page came, to a state (#TX), a chapter (#method) or chapter 01 as the reader set it
+// (?count=neutral&vote=49.2#outcomes), open the same place on the page of the 2016 and 2020 votes.
+if (location.hash.length > 1 || /[?&](count|vote)=/.test(location.search)) {
+  location.replace(`2016-2020/${location.search}${location.hash}`);
+}
+
 async function main() {
   const errorBox = $('load-error');
   let results: Results;
