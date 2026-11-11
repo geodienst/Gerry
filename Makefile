@@ -5,9 +5,9 @@
 PY ?= python
 export PYTHONUTF8 := 1
 
-.PHONY: all download join metrics export house-2026 results test test-py test-js lint lint-py lint-js typecheck build serve check-site
+.PHONY: all download join metrics export house-2026 results-2026 test test-py test-js lint lint-py lint-js typecheck build serve check-site
 
-all: download join metrics export house-2026
+all: download join metrics export house-2026 results-2026
 
 download:
 	$(PY) pipeline/01_download.py
@@ -25,9 +25,9 @@ export:
 house-2026:
 	$(PY) pipeline/05_house_2026.py
 
-# The House election of 2026 against the maps, from data/house-2026.csv; not part of all
-results:
-	$(PY) pipeline/05_results.py
+# The House election of 2026 against the maps, from the seats won per state of house-2026
+results-2026:
+	$(PY) pipeline/06_results_2026.py
 
 test: test-py test-js
 
