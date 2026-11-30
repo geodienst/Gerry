@@ -30,6 +30,8 @@ export function linkFor(postal: Postal, path: string): string {
 // The address in the links of the share buttons, the planned address of the site; check it before launch. The
 // page itself can run elsewhere, such as the preview on claude.ai.
 export const SITE_URL = 'https://somevotes.org/';
+// The page of the 2016 and 2020 votes, in its own folder of the site: its share links name it.
+export const LEGACY_URL = `${SITE_URL}2016-2020/`;
 
 /**
  * The link to chapter 01 as the reader set it: the chosen row and the national vote share on

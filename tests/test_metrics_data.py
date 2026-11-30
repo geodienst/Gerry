@@ -255,9 +255,9 @@ def test_efficiency_gap_follows_from_the_district_votes(metrics):
 
 
 def test_alarm_runs_back_the_method_text(metrics):
-    # site/index.html, Known limits: the runs of version 15 give the same national median
+    # site/2016-2020/index.html, Known limits: the runs of version 15 give the same national median
     # and band, the same median in the 11 states ALARM reruns, and in Texas 18 instead of 17 in one run
-    html = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    html = (REPO_ROOT / "site" / "2016-2020" / "index.html").read_text(encoding="utf-8")
     assert ("ALARM is rerunning its neutral maps for 11 states. Its separate runs of version 15 give the same national "
             "median and band, and the same median in those 11 states. In Texas one run gives 18 Democratic seats "
             "instead of 17, because the median lies on the edge between the two.") in html

@@ -5,7 +5,7 @@ import { select, type Selection } from 'd3';
 import { drawSorted, drawNetBar, drawDotRows, drawShareBins } from './charts.ts';
 import { EFFECT_MAX } from '../lib/colors.ts';
 import type { Postal, Source } from '../types.ts';
-import type { RecordView, SingleSeatView } from '../lib/chapters.ts';
+import type { HouseResult, RecordView, SingleSeatView } from '../lib/chapters.ts';
 import type { Colors } from '../lib/colors.ts';
 import type { CloseDistricts, DistrictShares, EffectList, EffectRow } from '../lib/model.ts';
 
@@ -125,6 +125,16 @@ function trio<E extends HTMLElement>(parent: Block<E>, items: RecordView['trio']
   }
 }
 
+/** The seats won on November 3, 2026, apart from the three counts above it. */
+function resultBlock<E extends HTMLElement>(parent: Block<E>, result: HouseResult | null) {
+  if (!result) return;
+  const block = parent.append('div').attr('class', 'stack result2026');
+  block.append('p').append('b').text(result.title);
+  block.append('p').text(result.line);
+  const source = block.append('p').attr('class', 'note').text('Source: ');
+  source.append('a').attr('href', result.source.url).attr('rel', 'noopener').text(result.source.label);
+}
+
 function sourceLine<E extends HTMLElement>(parent: Block<E>, source: Source) {
   const p = parent.append('p').attr('class', 'note').text('Map file: ');
   p.append('a').attr('href', source.url).attr('rel', 'noopener').text(source.label);
@@ -187,6 +197,7 @@ export function renderState(el: HTMLElement, record: RecordView, colors: Colors,
   recordNumbers(root, record, colors);
   definitionList(root, record.effects);
   root.append('p').attr('class', 'note').text(record.position);
+  resultBlock(root, record.result2026);
 
   if (record.blocked) {
     const b = root.append('div').attr('class', 'stack');
@@ -223,7 +234,7 @@ export function renderState(el: HTMLElement, record: RecordView, colors: Colors,
 /**
  * One state in full screen: the record on the right in its own order, ending
  * with the map, its status and who adopted it; under the map and the record a strip with the sorted districts, their
- * notes, and the other measures and the notes folded.
+ * notes, the result of November 3, 2026, and the other measures and the notes folded.
  * @param el the sheet on the right
  * @param moreEl the strip under the map
  */
@@ -256,6 +267,8 @@ export function renderStateFull(el: HTMLElement, moreEl: HTMLElement, record: Re
   const text = more.append('div').attr('class', 'fs-text');
   text.append('p').attr('class', 'note').text(record.sortedCaption);
   for (const line of record.extras.body) text.append('p').attr('class', 'note').text(line);
+  // under the map, where the record keeps its height
+  resultBlock(text, record.result2026);
   const folds = more.append('div').attr('class', 'fs-folds');
   const measures = folds.append('details').attr('class', 'fold');
   measures.append('summary').text('Other measures');
@@ -274,4 +287,5 @@ export function renderSingle(el: HTMLElement, view: SingleSeatView, onBack: () =
   recordTop(root, view.kicker, onBack);
   title(root, view.name);
   headline(root, view.headline, 'var(--blank)', view.lines);
+  resultBlock(root, view.result2026);
 }

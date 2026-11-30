@@ -7,7 +7,8 @@ import * as f from '../site/src/lib/format.ts';
 const AT_LARGE = 'One at-large seat. No districts, so nothing to compare.';
 const HEADING = "document.getElementById('sheet-title')?.textContent";
 const ZOOM = "Number((document.querySelector('#map > g').getAttribute('transform') || '').match(/scale\\(([\\d.e-]+)\\)/)?.[1] ?? 1)";
-const DATA = "fetch('data/results.json').then((r) => r.json())";
+// the data files sit in the site's folder, one up from the page of the 2016 and 2020 votes and at the front page
+const DATA = "fetch(new URL('/data/results.json', location.href)).then((r) => r.json())";
 const districtOf = (postal) => `[...document.querySelectorAll('#map path.district')].find((p) => p.__data__.properties.state === '${postal}')`;
 const stateOf = (postal) => `[...document.querySelectorAll('#map path.statefill')].find((p) => p.__data__.properties.postal === '${postal}')`;
 
@@ -273,6 +274,21 @@ async function list(t) {
   await t.screenshot('list-1280');
 }
 
+// The seats won on November 3, 2026 in the open record: its three lines against house_2026 in results.json.
+const RESULT_2026 = (postal) => `(async () => {
+  const layer = (await (await fetch('../data/results.json')).json()).house_2026;
+  const won = layer.states['${postal}'];
+  const lines = [...document.querySelectorAll('#sheet .result2026 p')].map((p) => p.textContent);
+  const link = document.querySelector('#sheet .result2026 a');
+  const runoff = won?.runoff ? ', ' + won.runoff + (won.runoff === 1 ? ' seat' : ' seats') + ' in a runoff' : '';
+  const line = !won ? 'Not complete yet.'
+    : 'Democrats ' + won.dem + ', Republicans ' + won.rep + (won.provisional ? runoff + ' (provisional)' : '');
+  const date = new Date(layer.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return lines.length === 3 && lines[0] === 'November 3, 2026 (unofficial):' && lines[1] === line
+    && lines[2] === 'Source: ' + (won?.provisional ? won.source : layer.source) + ', ' + date
+    && link?.href === (won?.provisional ? won.url : layer.url);
+})()`;
+
 async function sheet(t) {
   await t.load('#TX');
   t.check('#TX opens the sheet for Texas', await t.until(`${HEADING} === 'Texas'`));
@@ -283,6 +299,8 @@ async function sheet(t) {
     t.check(`the Texas sheet has "${part}"`, texas.includes(part));
   }
   t.check('the status reads "In effect" or "Challenged in court"', /In effect|Challenged in court/.test(texas));
+  t.check('the Texas record gives the seats won on November 3, 2026, unofficial, with the Wikipedia revision',
+    await t.js(RESULT_2026('TX')));
   t.check('effects show their direction', /([RD]\+\d+: \d+ seats? toward (Republicans|Democrats)|0: no difference)/.test(texas));
   t.check('the headline gives the drawing effect and says what it compares', await t.js(`(() => {
     const big = document.querySelector('#sheet .headline .big')?.textContent ?? '';
@@ -363,6 +381,13 @@ async function sheet(t) {
   t.check('#WY opens the short record of Wyoming', await t.until(`${HEADING} === 'Wyoming'`)
     && (await t.text('#sheet')).includes(AT_LARGE) && (await t.text('#sheet .headline .big')) === '1 seat'
     && (await t.js("document.getElementById('pick').value")) === 'WY');
+  t.check('the record of Wyoming gives its seat won on November 3, 2026', await t.js(RESULT_2026('WY')));
+  await t.load('#LA');
+  await t.until(`${HEADING} === 'Louisiana'`);
+  t.check('the Louisiana record gives its provisional count, its runoffs and its own source', await t.js(RESULT_2026('LA'))
+    && (await t.text('#sheet .result2026')).includes('in a runoff (provisional)'));
+  await t.load('#WY');
+  await t.until(`${HEADING} === 'Wyoming'`);
   await t.js("document.getElementById('view-states').click()");
   await t.js("document.getElementById('sheet').scrollIntoView({ block: 'center' })");
   await t.key('Escape', 27);
@@ -1238,7 +1263,7 @@ async function sharing(t) {
     await t.sleep(100);
     return t.js('window.shared');
   };
-  const page = 'https://somevotes.org/'; // the site's address, also when the page runs elsewhere
+  const page = 'https://somevotes.org/2016-2020/'; // the page's address, also when the page runs elsewhere
   t.check('Share by the key findings gives the address of the site', (await link('share-site')) === page);
   await t.js("location.hash = '#TX'");
   await t.until(`${HEADING} === 'Texas'`);
@@ -1288,7 +1313,7 @@ async function sharing(t) {
   await t.js("document.getElementById('share-site').click()");
   await t.sleep(100);
   t.check('without a share sheet the link goes to the clipboard and a short note says so', await t.js(
-    "window.copied === 'https://somevotes.org/' && document.querySelector('.share-note')?.textContent === 'Link copied'"));
+    "window.copied === 'https://somevotes.org/2016-2020/' && document.querySelector('.share-note')?.textContent === 'Link copied'"));
   // the shared link opens chapter 01 as it was shared; the explainer waits and the Senate block follows
   await t.load('#outcomes', { query: 'count=neutral&vote=49.2' });
   await t.sleep(1500);
@@ -1452,7 +1477,7 @@ async function graphics(t) {
   await t.js("window.copied = ''; document.querySelector('#graphic-map [data-action=copy]').click()");
   t.check('More is closed at first and opens on the district map, with its caption, the full-size PNG and Copy caption',
     closed && opened && await t.js(`document.querySelector('#graphic-map .gcaption').textContent === ${JSON.stringify(mapCaption)}`)
-    && await t.js("document.querySelector('#graphic-map a[download]').getAttribute('href') === 'img/somevotes-map-all-states.png'")
+    && await t.js("document.querySelector('#graphic-map a[download]').getAttribute('href') === '../img/somevotes-map-all-states.png'")
     && await t.until(`window.copied === ${JSON.stringify(mapCaption)}`, 2000), JSON.stringify({ closed, opened }));
   await t.screenshot('graphics-1280', { viewport: false });
 }
@@ -1537,7 +1562,60 @@ async function videos(t) {
     "location.hash === '#videos' && Math.abs(document.getElementById('videos').getBoundingClientRect().top) < 4", 3000));
 }
 
+// --- The front page: the House elected on November 3, 2026, and the button to the page of the 2016 and 2020 votes ---
+async function home(t) {
+  t.check('the front page draws its three rows and the House of 435', await t.home());
+  const n = await t.js(`${DATA}.then((r) => r.house_2026.compare.national)`);
+  const single = n.single_seat.won;
+  const want = [n.proportional + single, n.neutral.median + single, n.won + single];
+  const rows = await t.js("[...document.querySelectorAll('#scen .choice')].map((b) => [b.querySelector('.lab').textContent, b.querySelector('.n').textContent, b.getAttribute('aria-checked')])");
+  t.check('the rows are Vote-proportional, Neutral-map median and Enacted maps with the numbers of house_2026.compare, Enacted maps chosen',
+    JSON.stringify(rows) === JSON.stringify([['Vote-proportional', String(want[0]), 'false'], ['Neutral-map median', String(want[1]), 'false'],
+      ['Enacted maps', String(want[2]), 'true']]), JSON.stringify(rows));
+  const steps = await t.js("[...document.querySelectorAll('#scen .step b')].map((b) => b.textContent)");
+  const effect = (v) => (v === 0 ? '0' : `${v > 0 ? 'D' : 'R'}+${Math.abs(v)}`);
+  t.check('between the rows the geographic and the drawing effect', JSON.stringify(steps) === JSON.stringify([effect(want[1] - want[0]), effect(want[2] - want[1])]),
+    JSON.stringify(steps));
+  const asOf = await t.js(`${DATA}.then((r) => new Date(r.house_2026.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }))`);
+  t.check('the date of the results under the heading', (await t.text('#home-asof')) === `November 3, 2026 (unofficial), as of ${asOf}.`,
+    await t.text('#home-asof'));
+  const fills = await t.js("(() => { const f = [...document.querySelectorAll('#waffle rect.seat')].map((r) => r.getAttribute('fill')); return { first: f[0], last: f[434], counts: f.reduce((c, x) => ({ ...c, [x]: (c[x] ?? 0) + 1 }), {}) }; })()");
+  const counts = Object.entries(fills.counts).sort((a, b) => b[1] - a[1]);
+  t.check('the House shows the seats won: Democrats from the left, the seats in a runoff between, Republicans from the right',
+    fills.counts[fills.first] === want[2] && fills.counts[fills.last] === 435 - want[2] - n.runoff
+      && (n.runoff === 0 || counts.some(([fill, c]) => c === n.runoff && fill !== fills.first && fill !== fills.last)), JSON.stringify(fills.counts));
+  t.check('the readout names the seats of each party; the seats in a runoff go to neither',
+    (await t.text('#readout')) === `Democrats${want[2]}Republicans${435 - want[2] - n.runoff}`, await t.text('#readout'));
+  t.check('the key names the seats in a runoff', !(await t.js("document.getElementById('key-runoff').hidden")) === (n.runoff > 0)
+    && (n.runoff === 0 || (await t.text('#key-runoff-text')) === `${n.runoff} ${n.runoff === 1 ? 'seat' : 'seats'} in a runoff`));
+  await t.js("document.querySelectorAll('#scen .choice')[1].click()");
+  t.check('Neutral-map median fills its seats and outlines the 90% band', await t.until(
+    `document.querySelectorAll('#scen .choice')[1].getAttribute('aria-checked') === 'true' && document.querySelector('#waffle .band').getAttribute('display') === 'inline'
+      && !document.getElementById('key-band').hidden && document.getElementById('readout').textContent.includes('${want[1]}')`, 2000));
+  await t.screenshot('home-1280');
+  const legacyLink = await t.js("[...document.querySelectorAll('a')].filter((a) => a.textContent === 'Legacy website').map((a) => a.getAttribute('href'))");
+  t.check('one button "Legacy website" to the page of the 2016 and 2020 votes', JSON.stringify(legacyLink) === '["2016-2020/"]', JSON.stringify(legacyLink));
+  await t.js("[...document.querySelectorAll('a')].find((a) => a.textContent === 'Legacy website').click()");
+  t.check('the button opens the page of the 2016 and 2020 votes with its map', await t.until(
+    "location.pathname.endsWith('/2016-2020/') && document.querySelectorAll('#map path.district').length > 0", 10000));
+  // links shared before the front page came open the same place on the page of the 2016 and 2020 votes
+  await t.open(`${t.base}?count=neutral&vote=49.2#outcomes`, { width: 1280, height: 800 });
+  t.check('an old link to chapter 01 as the reader set it opens it on the page of the 2016 and 2020 votes', await t.until(
+    "location.pathname.endsWith('/2016-2020/') && location.search === '?count=neutral&vote=49.2' && location.hash === '#outcomes'", 10000));
+  await t.open(`${t.base}#TX`, { width: 1280, height: 800 });
+  t.check('an old link to a state opens its record on the page of the 2016 and 2020 votes', await t.until(
+    "location.pathname.endsWith('/2016-2020/') && location.hash === '#TX' && document.getElementById('sheet-title')?.textContent === 'Texas'", 10000));
+  await t.home({ width: 375, height: 812 });
+  t.check('on a phone the front page fits the screen: no sideways scroll, the House under the rows',
+    await t.js(`(() => { const rows = document.getElementById('scen').getBoundingClientRect(); const house = document.getElementById('waffle').getBoundingClientRect();
+      return document.documentElement.scrollWidth <= innerWidth && house.top >= rows.bottom && house.right <= innerWidth; })()`));
+  await t.screenshot('home-375');
+  await t.home({ dark: true });
+  t.check('in dark mode the page keeps its dark ground', await t.js("getComputedStyle(document.body).backgroundColor !== 'rgb(255, 255, 255)'"));
+}
+
 export const GROUPS = [
+  { name: 'home', run: home },
   { name: 'masthead', run: masthead },
   { name: 'outcomes', run: outcomes },
   { name: 'map', run: map },

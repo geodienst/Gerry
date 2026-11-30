@@ -1,7 +1,7 @@
 // Texts and view models for the four chapters of the redesign (docs/superpowers/specs/2026-10-08-redesign-design.md).
 // Pure, like model.ts and extensions.ts: no DOM and no d3, every number through format.ts, nothing new computed.
 import {
-  share, sliderShare, neededShare, planShare, seats, count, effect, effectWords, percentLabel,
+  share, sliderShare, neededShare, planShare, seats, count, effect, effectWords, percentLabel, longDate,
 } from './format.ts';
 import {
   nationalView, stateSheet, axisLabel, bandText, planCount, AT_LARGE_TEXT, houseOf, SINGLE_SEAT_PARTY, COUNT_WORDS, effectList,
@@ -42,6 +42,8 @@ function rowOf(point: { rows: CountRow[] }, key: CountKey): CountRow {
 }
 
 // --- Chapter 01: one electorate, three outcomes (Task 7.3) --------------------------------------
+
+const FILL_KEY = '1 square = 1 seat of 435. Democrats fill from the left, Republicans from the right.';
 
 /**
  * The rows, effects, band and sentences of chapter 01 at one point of the vote slider (plan 2026-10-08-vote-slider):
@@ -254,7 +256,7 @@ function houseView(results: Results, needed: number) {
   return {
     dSingle: d.length, rSingle: r.length,
     singles: [{ party: 'D' as Party, text: text(d, 'Democrats') }, { party: 'R' as Party, text: text(r, 'Republicans') }],
-    fillKey: '1 square = 1 seat of 435. Democrats fill from the left, Republicans from the right.',
+    fillKey: FILL_KEY,
     singleKey: 'Framed: the six states with one seat, the same in every count.',
   };
 }
@@ -276,7 +278,78 @@ export function waffleText(view: { rows: CountRow[]; total: number }, key: Count
   };
 }
 
+// --- The front page: the House elected on November 3, 2026 -----------------------------------------
+
+/**
+ * The three counts of chapter 01 for the House elected on November 3, 2026 (house_2026.compare): Enacted maps are the
+ * seats won, and the neutral maps and Vote-proportional are counted at the swing at which the enacted maps give those
+ * seats. The single-seat states count as they voted; seats in a runoff go to neither party. Null until every state has
+ * a count.
+ */
+export function homeView(results: Results) {
+  const layer = results.house_2026;
+  const n = layer?.compare?.national;
+  if (!layer || !n || n.note !== null || n.won === null || !n.neutral || n.proportional === undefined
+    || n.more === undefined || n.share?.mid == null) return null;
+  const total = houseOf(results).total;
+  const p = pointView({ share: n.share.mid, base: false, proportional: n.proportional, enacted: n.won,
+    neutral: n.neutral, more: n.more }, { offset: n.single_seat.won, total });
+  const majority = Math.floor(total / 2) + 1;
+  return {
+    asOf: `November 3, 2026 (unofficial), as of ${longDate(layer.as_of)}.`,
+    rows: p.rows,
+    steps: p.steps,
+    band: p.band,
+    total,
+    majorityLabel: `${seats(majority)} for a majority`,
+    fillKey: FILL_KEY,
+    runoff: n.runoff,
+    runoffKey: n.runoff ? `${count(n.runoff)} ${n.runoff === 1 ? 'seat' : 'seats'} in a runoff` : '',
+    beats: `${capitalize(planShare(n.more))} of the simulated neutral maps give Democrats more seats than the 2026 maps do.`,
+  };
+}
+export type HomeView = NonNullable<ReturnType<typeof homeView>>;
+
+/** The readout over the House on the front page: the seats of each party for one row; the seats in a runoff go to
+ *  neither, so under Enacted maps the Republicans have the rest less those. */
+export function homeReadout(view: HomeView, key: CountKey): { d: number; r: number; open: number; label: string } {
+  const row = rowOf(view, key);
+  const open = key === 'enacted' ? view.runoff : 0;
+  const r = view.total - row.seats - open;
+  const majority = row.seats > view.total / 2 ? 'Democratic' : r > view.total / 2 ? 'Republican' : null;
+  return {
+    d: row.seats, r, open,
+    label: `${row.label}: ${seats(row.seats)} Democratic and ${seats(r)} Republican seats of ${seats(view.total)}`
+      + `${open ? `, ${view.runoffKey}` : ''}${majority ? `: a ${majority} majority.` : '.'}`,
+  };
+}
+
 // --- Chapter 02: state by state (Task 7.4) ------------------------------------------------------
+
+/**
+ * The seats each party won on November 3, 2026, unofficial, as Wikipedia lists them; for a state still counting the
+ * provisional count with its own source and the seats in a runoff; null without the layer.
+ */
+export function houseResult(results: Results, postal: Postal) {
+  const layer = results.house_2026;
+  if (!layer) return null;
+  const won = layer.states[postal];
+  const date = longDate(layer.as_of);
+  if (!won) {
+    return { title: 'November 3, 2026 (unofficial):', line: 'Not complete yet.', source: { label: `${layer.source}, ${date}`, url: layer.url } };
+  }
+  const seatsWon = `Democrats ${count(won.dem)}, Republicans ${count(won.rep)}`;
+  if (!won.provisional) {
+    return { title: 'November 3, 2026 (unofficial):', line: seatsWon, source: { label: `${layer.source}, ${date}`, url: layer.url } };
+  }
+  const runoff = won.runoff ? `, ${count(won.runoff)} ${won.runoff === 1 ? 'seat' : 'seats'} in a runoff` : '';
+  return {
+    title: 'November 3, 2026 (unofficial):',
+    line: `${seatsWon}${runoff} (provisional)`,
+    source: { label: `${won.source ?? layer.source}, ${date}`, url: won.url ?? layer.url },
+  };
+}
+export type HouseResult = NonNullable<ReturnType<typeof houseResult>>;
 
 /** The state record: the sheet of Phase 6 (stateSheet, stateExtras) with the headline and the seat strip. */
 export function recordView(results: Results, postal: Postal) {
@@ -288,6 +361,7 @@ export function recordView(results: Results, postal: Postal) {
     ...sheet,
     kicker: 'State record',
     extras: stateExtras(results, postal),
+    result2026: houseResult(results, postal),
     headline: {
       value: effect(d),
       drawing: d,
@@ -320,6 +394,7 @@ export function singleSeatView(results: Results, postal: Postal) {
     headline: '1 seat',
     lines: [AT_LARGE_TEXT, `In all three counts this seat goes to ${SINGLE_SEAT_PARTY[postal] === 'D' ? 'Democrats' : 'Republicans'}, `
       + `who won ${s.name} in 2016 and 2020.`],
+    result2026: houseResult(results, postal),
   };
 }
 export type SingleSeatView = ReturnType<typeof singleSeatView>;

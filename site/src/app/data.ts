@@ -13,10 +13,14 @@ export interface PageData {
   topology: MapTopology;
 }
 
+/** The folder of the data files from the page: "../" on the page of the 2016 and 2020 votes in its own folder. */
+export const dataRoot = (): string => document.querySelector('meta[name="data-root"]')?.getAttribute('content') ?? '';
+
 /** Both files, or null after writing the reason into `errorBox` (a page opened as a file cannot fetch). */
 export async function loadData(errorBox: HTMLElement): Promise<PageData | null> {
   try {
-    const [results, topology] = await Promise.all([getJson<Results>('data/results.json'), getJson<MapTopology>('data/map.topojson')]);
+    const root = dataRoot();
+    const [results, topology] = await Promise.all([getJson<Results>(`${root}data/results.json`), getJson<MapTopology>(`${root}data/map.topojson`)]);
     return { results, topology };
   } catch (error) {
     errorBox.textContent = `The map data did not load (${error instanceof Error ? error.message : String(error)}). `

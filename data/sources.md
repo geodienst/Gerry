@@ -136,6 +136,26 @@ Checked 2026-10-20, in `pipeline/config.yaml` under `senate_2026`. The Senate bl
 - Not on the ballot: 34 Democrats (the two independents included) and 31 Republicans.
 - The vice president, JD Vance (R), breaks a 50-50 tie, so Democrats need 51 seats.
 
+## House results of November 3, 2026
+
+Unofficial, in each state record as a line of its own, apart from the three counts. From one revision of Wikipedia's
+page [2026 United States House of Representatives elections](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1388694893)
+(revision 1388694893, November 29, 2026, 14:50 UTC), its table "Per state". `pipeline/05_house_2026.py` downloads the raw
+wikitext of that revision, checks its sha256 and adds the seats per state to `results.json`. On that revision 48 states
+are complete; Minnesota has 7 of its 8 seats and Louisiana none.
+
+The two states still open there have a provisional count, kept by hand on November 29, 2026 in `PROVISIONAL` in
+`pipeline/gerry/house2026.py`: per district the winner, or the candidate ahead where no winner is named. The site marks
+these lines "(provisional)" and names their source. Alaska, North Carolina and Tennessee, provisional on November 11,
+are complete now with the same counts.
+
+| State | Seats | Provisional | Source |
+|---|---|---|---|
+| LA | 6 | D 1, R 3, 2 seats in a runoff on December 12, 2026 (districts 5 and 6) | [NBC News](https://www.nbcnews.com/politics/2026-elections/louisiana-house-results) |
+| MN | 8 | D 5, R 3. Districts 2 to 8 decided; in district 1 Johnson (D) ahead of Finstad (R) by 324 votes, not called | [Wikipedia, revision 1388722948](https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_Minnesota&oldid=1388722948) |
+
+With these, all 435 seats: 260 Democratic, 173 Republican, 2 in a runoff.
+
 ## Open items
 
 - Louisiana: whether the court in Callais v. Landry ruled on SB 121 after the argument of 2026-10-27, and whether new suits were filed.

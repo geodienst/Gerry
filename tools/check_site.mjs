@@ -126,6 +126,7 @@ async function main() {
   const server = option('--url') ? null : await serve();
   const base = option('--url') ?? `http://127.0.0.1:${server.address().port}/`;
   const origin = new URL(base).origin;
+  const legacy = new URL('2016-2020/', base).href; // the page of the 2016 and 2020 votes, which most groups check
   const browser = await launch();
   const { tab, on } = await openTab(browser.ws).catch(async (error) => { await browser.close(); throw error; });
   const requests = [];
@@ -145,6 +146,8 @@ async function main() {
   const t = {
     /** A DevTools command for the page, such as Input.dispatchTouchEvent. */
     tab,
+    /** The address of the front page. */
+    base,
     sleep,
     js,
     check(name, ok, detail = '') {
@@ -161,10 +164,20 @@ async function main() {
     },
     text: (selector) => js(`document.querySelector(${JSON.stringify(selector)})?.textContent ?? ''`),
     /**
-     * Open the page at `hash` with a window size and media features; waits until the map is drawn. `query` goes before
-     * the hash: by default ?notour, so the explainer of chapter 01 does not play while the other checks run.
+     * Open the page of the 2016 and 2020 votes at `hash` with a window size and media features; waits until the map is
+     * drawn. `query` goes before the hash: by default ?notour, so the explainer of chapter 01 does not play while the
+     * other checks run.
      */
     async load(hash = '', { width = 1280, height = 800, dark = false, reduce = false, query = 'notour' } = {}) {
+      await this.open(`${legacy}${query ? `?${query}` : ''}${hash}`, { width, height, dark, reduce });
+      return this.until("document.querySelectorAll('#map path.district').length > 0 && document.querySelector('#map > g') !== null");
+    },
+    /** Open the front page with a window size and media features; waits until its three rows are drawn. */
+    async home({ width = 1280, height = 800, dark = false, reduce = false } = {}) {
+      await this.open(base, { width, height, dark, reduce });
+      return this.until("document.querySelectorAll('#scen .choice').length === 3 && document.querySelectorAll('#waffle rect.seat').length === 435");
+    },
+    async open(url, { width, height, dark, reduce }) {
       await tab('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
       await tab('Emulation.setEmulatedMedia', { features: [
         { name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' },
@@ -173,9 +186,8 @@ async function main() {
       // A URL that differs from the current one only after # is a same-document navigation, which
       // keeps the old page; leave it first so every load starts fresh.
       await tab('Page.navigate', { url: 'about:blank' });
-      await tab('Page.navigate', { url: `${base}${query ? `?${query}` : ''}${hash}` });
+      await tab('Page.navigate', { url });
       await sleep(300);
-      return this.until("document.querySelectorAll('#map path.district').length > 0 && document.querySelector('#map > g') !== null");
     },
     /** Viewport point at the center of the element that `expression` returns, after scrolling it into view. */
     center: (expression) => js(`(() => { const el = ${expression}; el.scrollIntoView({ block: 'center' });
