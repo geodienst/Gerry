@@ -278,52 +278,6 @@ export function waffleText(view: { rows: CountRow[]; total: number }, key: Count
   };
 }
 
-// --- The front page: the House elected on November 3, 2026 -----------------------------------------
-
-/**
- * The three counts of chapter 01 for the House elected on November 3, 2026 (house_2026.compare): Enacted maps are the
- * seats won, and the neutral maps and Vote-proportional are counted at the swing at which the enacted maps give those
- * seats. The single-seat states count as they voted; seats in a runoff go to neither party. Null until every state has
- * a count.
- */
-export function homeView(results: Results) {
-  const layer = results.house_2026;
-  const n = layer?.compare?.national;
-  if (!layer || !n || n.note !== null || n.won === null || !n.neutral || n.proportional === undefined
-    || n.more === undefined || n.share?.mid == null) return null;
-  const total = houseOf(results).total;
-  const p = pointView({ share: n.share.mid, base: false, proportional: n.proportional, enacted: n.won,
-    neutral: n.neutral, more: n.more }, { offset: n.single_seat.won, total });
-  const majority = Math.floor(total / 2) + 1;
-  return {
-    asOf: `November 3, 2026 (unofficial), as of ${longDate(layer.as_of)}.`,
-    rows: p.rows,
-    steps: p.steps,
-    band: p.band,
-    total,
-    majorityLabel: `${seats(majority)} for a majority`,
-    fillKey: FILL_KEY,
-    runoff: n.runoff,
-    runoffKey: n.runoff ? `${count(n.runoff)} ${n.runoff === 1 ? 'seat' : 'seats'} in a runoff` : '',
-    beats: `${capitalize(planShare(n.more))} of the simulated neutral maps give Democrats more seats than the 2026 maps do.`,
-  };
-}
-export type HomeView = NonNullable<ReturnType<typeof homeView>>;
-
-/** The readout over the House on the front page: the seats of each party for one row; the seats in a runoff go to
- *  neither, so under Enacted maps the Republicans have the rest less those. */
-export function homeReadout(view: HomeView, key: CountKey): { d: number; r: number; open: number; label: string } {
-  const row = rowOf(view, key);
-  const open = key === 'enacted' ? view.runoff : 0;
-  const r = view.total - row.seats - open;
-  const majority = row.seats > view.total / 2 ? 'Democratic' : r > view.total / 2 ? 'Republican' : null;
-  return {
-    d: row.seats, r, open,
-    label: `${row.label}: ${seats(row.seats)} Democratic and ${seats(r)} Republican seats of ${seats(view.total)}`
-      + `${open ? `, ${view.runoffKey}` : ''}${majority ? `: a ${majority} majority.` : '.'}`,
-  };
-}
-
 // --- Chapter 02: state by state (Task 7.4) ------------------------------------------------------
 
 /**

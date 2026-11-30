@@ -2,13 +2,13 @@
 // and the sheet beside it, app/atlas.ts), chapter 03 and the figure in the method (chapter 04).
 // Vite bundles d3, topojson-client and the styles into the page; the page requests only its two data files.
 import './styles/index.css';
-import { stateFromHash, outcomesLink, outcomesFromSearch, LEGACY_URL } from './lib/hash.ts';
+import { stateFromHash, outcomesLink, outcomesFromSearch } from './lib/hash.ts';
 import { indexResults, nationalView, methodFills } from './lib/model.ts';
 import { extensionFills } from './lib/extensions.ts';
 import { outcomesView, decideView, keyFindings } from './lib/chapters.ts';
 import { nationalSeatDomain } from './lib/axes.ts';
 import type { Palette } from './types.ts';
-import { loadData } from './app/data.ts';
+import { loadData, pageUrl } from './app/data.ts';
 import { createAtlas } from './app/atlas.ts';
 import { byId as $, node } from './ui/dom.ts';
 import { paletteColors } from './ui/palette.ts';
@@ -103,15 +103,15 @@ async function main() {
   // Share: the button by the key findings shares the site; the one by the seat counts of chapter 01 opens a panel
   // with the image, the link and the text of the chosen row and vote share (?count=neutral&vote=49.2#outcomes); the
   // one under the map is in app/atlas.ts. The links name the site's own address, also when the page runs elsewhere
-  // (LEGACY_URL in lib/hash.ts).
-  $('share-site').addEventListener('click', () => share(LEGACY_URL));
+  // (pageUrl in app/data.ts).
+  $('share-site').addEventListener('click', () => share(pageUrl()));
   createShareBox({
     button: $<HTMLButtonElement>('outcomes-share'),
     box: $('outcomes-sharebox'),
     graphic: () => nationalGraphic(results, outcomesData, outcomes.state().index),
     link: () => {
       const { key, index: at } = outcomes.state();
-      return `${LEGACY_URL}${outcomesLink(key, outcomesData.points[at].share)}`;
+      return `${pageUrl()}${outcomesLink(key, outcomesData.points[at].share)}`;
     },
     colors: () => lightColors(palette),
   });

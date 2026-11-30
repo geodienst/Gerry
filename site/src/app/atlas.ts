@@ -1,7 +1,8 @@
 // Chapter 02, "State by state": the map with its three views, the State menu, the zoom bar, full screen, and the
 // column beside the map. Without a state the column follows the view of the map; with a state it holds the state's
 // record, split over the column and a strip under the map in full screen from 900px.
-import { LEGACY_URL, linkFor } from '../lib/hash.ts';
+import { linkFor } from '../lib/hash.ts';
+import { pageUrl } from './data.ts';
 import {
   MAP_TITLES, closeDistricts, closeLegend, districtShares, effectList, mapHints, stateOptions,
 } from '../lib/model.ts';
@@ -151,8 +152,8 @@ export function createAtlas({ results, topology, index, colors: initialColors, r
   $('zoom-in').addEventListener('click', () => map.zoomBy(1.8));
   $('zoom-out').addEventListener('click', () => map.zoomBy(1 / 1.8));
   $('zoom-reset').addEventListener('click', () => { select('', { push: true }); map.zoomTo('', true); });
-  // the button under the map shares the map with its state (#TX), under the page's own address (LEGACY_URL in lib/hash.ts)
-  $('map-share').addEventListener('click', () => share(`${LEGACY_URL}${linkFor(ui.selected, '')}`));
+  // the button under the map shares the map with its state (#TX), under the page's own address (pageUrl in app/data.ts)
+  $('map-share').addEventListener('click', () => share(`${pageUrl()}${linkFor(ui.selected, '')}`));
 
   return {
     select,
