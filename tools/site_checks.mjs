@@ -1610,6 +1610,13 @@ async function home(t) {
     await t.js(`(() => { const rows = document.getElementById('scen').getBoundingClientRect(); const house = document.getElementById('waffle').getBoundingClientRect();
       return document.documentElement.scrollWidth <= innerWidth && house.top >= rows.bottom && house.right <= innerWidth; })()`));
   await t.screenshot('home-375');
+  // wide screens hang a chapter number in the margin; the front page has none, so its heading keeps the whole row
+  for (const width of [1600, 2560]) {
+    await t.home({ width, height: 900 });
+    t.check(`at ${width} px the heading of the front page is one line, in line with the date under it`, await t.js(`(() => {
+      const h = document.getElementById('h01'); const box = h.getBoundingClientRect(); const date = document.getElementById('home-asof').getBoundingClientRect();
+      return box.height < 1.6 * parseFloat(getComputedStyle(h).lineHeight) && Math.abs(box.left - date.left) <= 1; })()`));
+  }
   await t.home({ dark: true });
   t.check('in dark mode the page keeps its dark ground', await t.js("getComputedStyle(document.body).backgroundColor !== 'rgb(255, 255, 255)'"));
 }

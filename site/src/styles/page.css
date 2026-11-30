@@ -80,6 +80,8 @@
   .chead { grid-template-columns: 2rem minmax(0, 1fr); margin-left: -2.9rem; }
   .chead .no { justify-self: end; }
 }
+/* A head without a number, as on the front page: the title takes the whole row at every width. */
+.chead.nonum { grid-template-columns: minmax(0, 1fr); margin-left: 0; }
 /* the key sentence of chapter 01: the threshold */
 .chead p.lead { color: var(--fg); font: 600 1.1875rem/1.4 var(--font-head); margin-top: 0.7rem; }
 /* The footer: sources and licenses left, the University of Groningen logo in the middle of the space between them and
