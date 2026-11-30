@@ -283,8 +283,9 @@ const RESULT_2026 = (postal) => `(async () => {
   const runoff = won?.runoff ? ', ' + won.runoff + (won.runoff === 1 ? ' seat' : ' seats') + ' in a runoff' : '';
   const line = !won ? 'Not complete yet.'
     : 'Democrats ' + won.dem + ', Republicans ' + won.rep + (won.provisional ? runoff + ' (provisional)' : '');
+  const date = new Date(layer.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return lines.length === 3 && lines[0] === 'November 3, 2026 (unofficial):' && lines[1] === line
-    && lines[2] === 'Source: ' + (won?.provisional ? won.source : layer.source) + ', November 11, 2026'
+    && lines[2] === 'Source: ' + (won?.provisional ? won.source : layer.source) + ', ' + date
     && link?.href === (won?.provisional ? won.url : layer.url);
 })()`;
 
@@ -1575,7 +1576,9 @@ async function home(t) {
   const effect = (v) => (v === 0 ? '0' : `${v > 0 ? 'D' : 'R'}+${Math.abs(v)}`);
   t.check('between the rows the geographic and the drawing effect', JSON.stringify(steps) === JSON.stringify([effect(want[1] - want[0]), effect(want[2] - want[1])]),
     JSON.stringify(steps));
-  t.check('the date of the results under the heading', (await t.text('#home-asof')) === 'November 3, 2026 (unofficial), as of November 11, 2026.');
+  const asOf = await t.js(`${DATA}.then((r) => new Date(r.house_2026.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }))`);
+  t.check('the date of the results under the heading', (await t.text('#home-asof')) === `November 3, 2026 (unofficial), as of ${asOf}.`,
+    await t.text('#home-asof'));
   const fills = await t.js("(() => { const f = [...document.querySelectorAll('#waffle rect.seat')].map((r) => r.getAttribute('fill')); return { first: f[0], last: f[434], counts: f.reduce((c, x) => ({ ...c, [x]: (c[x] ?? 0) + 1 }), {}) }; })()");
   const counts = Object.entries(fills.counts).sort((a, b) => b[1] - a[1]);
   t.check('the House shows the seats won: Democrats from the left, the seats in a runoff between, Republicans from the right',
