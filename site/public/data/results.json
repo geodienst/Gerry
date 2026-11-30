@@ -11291,17 +11291,13 @@
  },
  "house_2026": {
   "source": "Wikipedia",
-  "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1384996922",
-  "revision": 1384996922,
-  "as_of": "2026-11-11",
+  "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1388694893",
+  "revision": 1388694893,
+  "as_of": "2026-11-29",
   "states": {
    "AK": {
     "dem": 0,
-    "rep": 1,
-    "runoff": 0,
-    "provisional": true,
-    "source": "Wikipedia",
-    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_election_in_Alaska&oldid=1384977105"
+    "rep": 1
    },
    "AL": {
     "dem": 2,
@@ -11397,7 +11393,7 @@
     "runoff": 0,
     "provisional": true,
     "source": "Wikipedia",
-    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_Minnesota&oldid=1384953281"
+    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_Minnesota&oldid=1388722948"
    },
    "MO": {
     "dem": 3,
@@ -11413,11 +11409,7 @@
    },
    "NC": {
     "dem": 11,
-    "rep": 3,
-    "runoff": 0,
-    "provisional": true,
-    "source": "Wikipedia",
-    "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections_in_North_Carolina&oldid=1385002366"
+    "rep": 3
    },
    "ND": {
     "dem": 0,
@@ -11477,11 +11469,7 @@
    },
    "TN": {
     "dem": 1,
-    "rep": 8,
-    "runoff": 0,
-    "provisional": true,
-    "source": "NBC News",
-    "url": "https://www.nbcnews.com/politics/2026-elections/tennessee-house-results"
+    "rep": 8
    },
    "TX": {
     "dem": 14,
