@@ -172,10 +172,10 @@ async function main() {
       await this.open(`${legacy}${query ? `?${query}` : ''}${hash}`, { width, height, dark, reduce });
       return this.until("document.querySelectorAll('#map path.district').length > 0 && document.querySelector('#map > g') !== null");
     },
-    /** Open the front page with a window size and media features; waits until its three rows are drawn. */
+    /** Open the front page with a window size and media features; waits until the map is drawn. */
     async home({ width = 1280, height = 800, dark = false, reduce = false } = {}) {
-      await this.open(base, { width, height, dark, reduce });
-      return this.until("document.querySelectorAll('#scen .choice').length === 3 && document.querySelectorAll('#waffle rect.seat').length === 435");
+      await this.open(`${base}?notour`, { width, height, dark, reduce });
+      return this.until("document.querySelectorAll('#map path.district').length > 0 && document.querySelector('#map > g') !== null");
     },
     async open(url, { width, height, dark, reduce }) {
       await tab('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });

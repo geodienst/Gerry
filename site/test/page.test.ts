@@ -29,20 +29,15 @@ const PACKAGES = ['d3', 'topojson-client'];
 // Packages with types only: `import type` leaves no code behind.
 const TYPE_PACKAGES = ['topojson-specification', 'geojson'];
 
-// The two pages: the front page in the site's folder, the page of the 2016 and 2020 votes one folder down, with the
-// data files and images of the site's folder (its meta data-root).
+// The two pages: the front page in the site's folder, and the same page one folder down in 2016-2020/, which shared
+// links since November 30, 2026 name, with the data files and images of the site's folder (its meta data-root).
 const PAGES = { home: 'index.html', legacy: '2016-2020/index.html' };
 
-test('the front page loads only its own entry module and images', () => {
-  const html = read(PAGES.home);
-  const refs = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
-  // the icons come from the site's own folder; the style sheet comes in through home.ts
-  assert.deepEqual(refs, ['favicon-32.png', 'icon.svg', 'apple-touch-icon.png', './src/home.ts']);
-  const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
-  // Justitia in the masthead, the University of Groningen logo and the Geodienst logo in the footer
-  assert.deepEqual(images, ['img/justice.webp', 'img/rug-logo.svg', 'img/geodienst.svg']);
-  // the button to the page of the 2016 and 2020 votes
-  assert.match(html, /<a class="sharebtn" href="2016-2020\/">Legacy website<\/a>/);
+test('the front page is the page of 2016-2020/ with the paths of the site\'s folder', () => {
+  const legacy = read(PAGES.legacy).replace(/\r\n/g, '\n').replace('  <meta name="data-root" content="../">\n', '')
+    .replace('content="https://somevotes.org/2016-2020/"', 'content="https://somevotes.org/"')
+    .replace(/\b(src|href|poster)="\.\.\//g, '$1="');
+  assert.equal(read(PAGES.home).replace(/\r\n/g, '\n'), legacy);
 });
 
 test('the page of the 2016 and 2020 votes loads only its own entry module and images, from the site\'s folder', () => {
@@ -107,10 +102,9 @@ test('modules import only each other, the style sheet and the bundled libraries'
 
 test('the pages fetch results.json and map.topojson and nothing else', () => {
   const calls = MODULES.flatMap((file) => (read(file).match(/\bfetch\(/g) ?? []).map(() => file));
-  assert.deepEqual(calls, ['src/app/data.ts', 'src/home.ts']);
+  assert.deepEqual(calls, ['src/app/data.ts']);
   const urls = (file: string) => [...read(file).matchAll(/\b(data\/[\w-]+\.(?:json|topojson))\b/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(urls('src/app/data.ts'))], ['data/results.json', 'data/map.topojson']);
-  assert.deepEqual([...new Set(urls('src/home.ts'))], ['data/results.json']);
 });
 
 test('visible text has no em dashes', () => {
@@ -130,37 +124,22 @@ test('district names in the text of the page do not break after the hyphen', () 
   assert.match(STYLES.map(read).join('\n'), /\.nowrap\s*\{\s*white-space:\s*nowrap;\s*\}/);
 });
 
-test('the page of the 2016 and 2020 votes and everything it loads stay under 1.5 MB', (t) => {
-  if (!existsSync(join(DIST, '2016-2020', 'index.html'))) {
+test('the page and everything it loads stay under 1.5 MB', (t) => {
+  if (!existsSync(join(DIST, 'index.html'))) {
     t.skip('run pnpm build first');
     return;
   }
   // the license texts are linked from the footer, the preview image is for shared links and the touch icon for a
   // phone's home screen: none is loaded with the page. A video loads only when the reader presses play (video.test.ts),
   // so the MP4 files are left out; their posters load with the page and count. The district map under More loads only
-  // when the reader opens More (its preview) or downloads it (the full-size PNG), as the site checks show. The front
-  // page and its own script belong to the other page.
+  // when the reader opens More (its preview) or downloads it (the full-size PNG), as the site checks show. The copy
+  // in 2016-2020/ is another address of the same page.
   const apart = (file: string) => file.startsWith('licenses/') || file === 'img/preview.png' || file === 'apple-touch-icon.png'
     || (file.startsWith('video/') && file.endsWith('.mp4')) || file.startsWith('img/somevotes-map-all-states.')
-    || file === 'index.html' || /^assets\/home-[\w-]+\.js$/.test(file);
+    || file === '2016-2020/index.html';
   const files = filesUnder(DIST, DIST).filter((file) => !apart(file));
   const bytes = files.reduce((total, file) => total + statSync(join(DIST, file)).size, 0);
   assert.ok(bytes < 1_500_000, `${bytes} bytes in dist/`);
-});
-
-test('the front page and everything it loads stay under 700 KB', (t) => {
-  if (!existsSync(join(DIST, 'index.html'))) {
-    t.skip('run pnpm build first');
-    return;
-  }
-  // the files the built page names, less the links a reader follows (the licenses, the other page) and the touch
-  // icon, plus results.json
-  const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  const named = [...html.matchAll(/\b(?:src|href)="(?:\.\/)?([^"#:]+)"/g)].map((m) => m[1])
-    .filter((file) => !file.startsWith('licenses/') && !file.endsWith('/') && file !== 'apple-touch-icon.png');
-  const files = ['index.html', ...named, 'data/results.json'];
-  const bytes = files.reduce((total, file) => total + statSync(join(DIST, file)).size, 0);
-  assert.ok(bytes < 700_000, `${bytes} bytes: ${files.join(', ')}`);
 });
 
 test('the license texts in site/public/licenses are those of the bundled libraries', () => {
